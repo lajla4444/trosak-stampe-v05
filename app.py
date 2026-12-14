@@ -60,3 +60,5 @@ if st.button("Izračunaj trošak", type="primary"):
 st.divider()
 
 st.caption("V05 – Aplikacija izrađena u Pythonu i Streamlitu.")
+
+st.markdown ("[Izvorni kod na GitHubu](https://github.com/lajla4444/trosak-stampe-v05)")

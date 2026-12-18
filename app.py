@@ -164,7 +164,7 @@ st.divider()
 
 # GitHub poveznica
 st.markdown(
-    "[Izvorni kod na GitHubu](https://github.com/lajla4444/trosak-stampe-v05/edit/main/app.py)"
+    "[Izvorni kod na GitHubu](https://github.com/lajla4444/trosak-stampe-v05/blob/main/app.py)"
 )
 
 st.caption("V05 – Aplikacija izrađena u Pythonu i Streamlitu.")

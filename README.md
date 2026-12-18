@@ -8,12 +8,39 @@ na osnovu unesenog broja stranica.
 
 ## Pravilo obračuna
 
-- Prvih 100 stranica: 0,20 KM po stranici.
-- Svaka naredna stranica: 0,15 KM po stranici.
+- Prvih 100 stranica košta 0,20 KM po stranici.
+- Svaka naredna stranica košta 0,15 KM po stranici.
+
+## Tehnologije
+
+- Python
+- Streamlit
+- Supabase
+- PostgreSQL
+
+## Baza podataka
+
+Za trajno čuvanje obračuna koristi se
+Supabase cloud baza podataka zasnovana na PostgreSQL-u.
+
+Naziv tabele: obracuni
+
+Tabela sadrži sljedeće kolone:
+
+- id – jedinstveni identifikator obračuna
+- created_at – datum i vrijeme obračuna
+- varijanta – oznaka varijante V05
+- ulazi – uneseni podaci u JSONB formatu
+- rezultati – rezultati obračuna u JSONB formatu
+
+U tabeli se čuvaju broj stranica i izračunati
+trošak štampe.
+
+Omogućeno je Row Level Security (RLS).
 
 ## Testiranje aplikacije
 
-### Test 1 – Primjer iz zadatka
+### Test 1 – Redovni primjer
 
 Ulaz: 150 stranica
 
@@ -31,13 +58,21 @@ Obračun:
 
 Očekivani rezultat: 20,00 KM.
 
-### Nevažeći unos
+### Test 3 – Nevažeći unos
 
 Ulaz: 0 stranica
 
 Očekivani rezultat: Poruka o grešci.
+Obračun se ne sprema u bazu.
 
-## Tehnologije
+## Historija obračuna
 
-- Python
-- Streamlit
+Aplikacija prikazuje posljednjih 20 obračuna,
+sortiranih od najnovijeg prema najstarijem.
+
+Podaci se trajno čuvaju u Supabase bazi
+i dostupni su nakon ponovnog otvaranja aplikacije.
+
+## GitHub
+
+Izvorni kod nalazi se u ovom repozitoriju.

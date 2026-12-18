@@ -2,7 +2,6 @@
 import streamlit as st
 from supabase import create_client
 
-# Osnovne postavke aplikacije
 st.set_page_config(
     page_title="Trošak štampe - V05",
     page_icon="🖨️",
@@ -15,12 +14,10 @@ try:
         st.secrets["SUPABASE_URL"],
         st.secrets["SUPABASE_KEY"]
     )
-except Exception:
-    st.error(
-        "Povezivanje s bazom nije uspjelo. "
-        "Provjerite Streamlit Secrets postavke."
-    )
+except Exception as e:
+    st.error(f"Greška prilikom povezivanja sa bazom: {e}")
     st.stop()
+
 
 # Naslov aplikacije
 st.title("🖨️ Kalkulator troška štampe")
@@ -36,12 +33,14 @@ st.info(
     "Svaka naredna stranica košta 0,15 KM."
 )
 
-# Čuvanje posljednjeg obračuna u sesiji
+
+# Čuvanje podataka tokom rada aplikacije
 if "obracun_v05" not in st.session_state:
     st.session_state.obracun_v05 = None
 
 if "sacuvan_v05" not in st.session_state:
     st.session_state.sacuvan_v05 = False
+
 
 # Unos broja stranica
 broj_stranica = st.number_input(
@@ -52,7 +51,8 @@ broj_stranica = st.number_input(
     format="%d"
 )
 
-# Dugme za obračun
+
+# Izračunavanje troška
 if st.button("Izračunaj trošak", type="primary"):
 
     if broj_stranica <= 0:
@@ -64,10 +64,7 @@ if st.button("Izračunaj trošak", type="primary"):
         if broj_stranica <= 100:
             ukupno = broj_stranica * 0.20
         else:
-            ukupno = (
-                100 * 0.20
-                + (broj_stranica - 100) * 0.15
-            )
+            ukupno = 100 * 0.20 + (broj_stranica - 100) * 0.15
 
         st.session_state.obracun_v05 = {
             "broj_stranica": int(broj_stranica),
@@ -75,6 +72,7 @@ if st.button("Izračunaj trošak", type="primary"):
         }
 
         st.session_state.sacuvan_v05 = False
+
 
 # Prikaz rezultata
 if st.session_state.obracun_v05 is not None:
@@ -101,13 +99,14 @@ if st.session_state.obracun_v05 is not None:
             f"{(broj - 100) * 0.15:.2f} KM"
         )
 
-    # Spremanje obračuna u bazu
+    # Spremanje obračuna u Supabase
     if st.button(
         "Sačuvaj obračun",
         disabled=st.session_state.sacuvan_v05
     ):
+
         try:
-            db.table("obracuni").insert({
+            odgovor = db.table("obracuni").insert({
                 "varijanta": "V05",
                 "ulazi": {
                     "broj_stranica": broj
@@ -120,8 +119,9 @@ if st.session_state.obracun_v05 is not None:
             st.session_state.sacuvan_v05 = True
             st.success("Obračun je uspješno sačuvan u bazu!")
 
-        except Exception:
-            st.error("Spremanje obračuna nije uspjelo.")
+        except Exception as e:
+            st.error(f"Greška prilikom spremanja: {e}")
+
 
 # Historija obračuna
 st.divider()
@@ -157,14 +157,14 @@ try:
     else:
         st.info("Još nema sačuvanih obračuna.")
 
-except Exception:
-    st.error("Historija trenutno nije dostupna.")
+except Exception as e:
+    st.error(f"Greška prilikom učitavanja historije: {e}")
 
+
+# Dodatne informacije
 st.divider()
 
-# GitHub poveznica
-st.markdown(
-    "[Izvorni kod na GitHubu](https://github.com/lajla4444/trosak-stampe-v05/blob/main/app.py)"
+st.caption(
+    "V05 – Aplikacija izrađena u Pythonu, "
+    "Streamlitu i Supabaseu."
 )
-
-st.caption("V05 – Aplikacija izrađena u Pythonu i Streamlitu.")
